@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <title>국가유산수리법령 모의고사</title>
+    <!-- 구글 폰트 추가 -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- 부트스트랩 CSS 추가 -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 부트스트랩 JS 및 제이쿼리 추가 -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap');
+
+        * {
+            font-family: "Gowun Dodum", sans-serif;
+            color: black;
+        }
+
+        body {
+            background-color: #e0e0e0;
+            /* 전체 배경 명암 처리 */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding-top: 20px;
+        }
+
+        /* 전체 컨테이너 */
+        .container {
+            width: 25cm;
+            /* 전체 시험지 크기 */
+            background-color: white;
+            /* 시험지 영역을 화이트로 */
+            margin: 0 auto;
+            /* 중앙 정렬 */
+            padding: 50px;
+            box-sizing: border-box;
+            margin-bottom: 30px;
+        }
+
+        /* 페이지 하단의 이전/다음 버튼 */
+        .footer {
+            position: absolute;
+            bottom: -60px;
+            /* 문제지 박스 외곽 경계선 아래에 위치 */
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 10px;
+            /* 버튼과 좌우 화면 끝 사이 간격 */
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            width: auto;
+            /* 버튼의 너비가 경계선을 넘지 않게 자동으로 조정 */
+        }
+
+        /* 헤드 영역 */
+        .header {
+            width: 100%;
+            max-width: 24cm;
+            /* 18cm로 고정된 시험지 폭 */
+            height: 50px;
+            border: 2px solid black;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 8px;
+            /* 상단 패딩 */
+
+            box-sizing: border-box;
+            background-color: rgba(220, 220, 220, 0.5);
+            /* 약한 회색 배경 */
+            line-height: 50px;
+        }
+
+        .left-header {
+            padding-left: 20px;
+            /* 좌측 텍스트를 안으로 넣음 */
+        }
+
+        .right-header {
+            padding-right: 40px;
+            /* 우측 텍스트를 안으로 넣음 */
+        }
+
+        /* 문제 영역의 좌우 배치 대신 위아래 배치 */
+        .problem-area {
+            width: 22cm;
+            border: none;
+            /* 외곽 경계선 제거 */
+            padding: 40px;
+            box-sizing: border-box;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            /* 세로 방향으로 배치 */
+            position: relative;
+            font-size: 17px !important;
+        }
+
+        /* 문제 영역에 임시 배경 컬러 추가 */
+        .question {
+            margin-bottom: 23px !important;
+            /* 질문지와 질문지 사이 간격 줄이기 */
+            padding: 5px;
+            background-color: transparent;
+            /* 문제 내부는 흰색으로 강조 */
+
+            box-sizing: border-box;
+        }
+
+        /* 질문 텍스트 줄바꿈 설정 */
+        .question p {
+            margin: 8px;
+            /* 질문지와 답지 사이 간격 줄이기 */
+            text-indent: -1em;
+            /* 질문 번호 바로 아래에서 시작되지 않도록 */
+            padding-left: 0.5em;
+            /* 첫 줄 이후 줄 시작을 동일하게 맞춤 */
+        }
+
+        .choices {
+            margin-top: 0px !important;
+            /* 질문지와 답지 사이 간격을 줄이기 */
+        }
+
+        /* 선택지 텍스트 줄바꿈 설정 */
+        .choices .choice {
+            text-indent: -1.5em;
+            /* 선택지 번호 바로 아래에서 줄이 시작되지 않도록 */
+            padding-left: 2em;
+            /* 첫 줄 이후 줄 시작을 동일하게 맞춤 */
+            margin-bottom: 5px;
+        }
+
+        /* 선택지 버튼 활성화 */
+        .choice-button {
+            width: 30px;
+            /* 선택지 버튼의 넓이 */
+            height: 30px;
+            /* 선택지 버튼의 높이 */
+            line-height: 30px;
+            /* 텍스트를 중앙에 배치 */
+            text-align: center;
+            /* 텍스트 중앙 정렬 */
+            border-radius: 50%;
+            /* 둥근 버튼 */
+            padding: 0;
+            /* 추가 여백 없음 */
+            margin-right: 5px;
+            /* 선택지 텍스트와의 간격 */
+            cursor: pointer;
+            box-sizing: border-box;
+            /* 테두리와 내부 여백을 포함한 크기 정의 */
+            position: relative;
+            /* ✔ 표시 위치 기준 */
+        }
+
+        .choice-button.selected::after {
+            content: 'V';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -45%);
+            /* 중심에서 약간 위 */
+            font-size: 19px;
+            font-weight: bold;
+
+            pointer-events: none;
+        }
+
+        .choice-button.selected.correct::after {
+            color: black;
+        }
+
+        /* 오답인 경우 (빨강) */
+        .choice-button.selected.incorrect::after {
+            color: red;
+        }
+
+        /* 버튼에 마우스를 올렸을 때 투명한 원형 실선 유지 */
+        .choice-button:hover {
+            border-color: transparent;
+            /* 여전히 투명 */
+        }
+
+        .choices-horizontal {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            /* 줄바꿈 허용 (선택사항); 2유형 */
+            gap: 10px;
+        }
+
+        .choices-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px 20px;
+            /* 세로(위 아래 간격) 10px, 가로(좌우 간격) 30px 간격 ; 3유형 */
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 13cm;
+            /* 가로 13cm */
+            height: 7cm;
+            /* 세로 7cm */
+            border-radius: 10px;
+            /* 각 모서리 레디우스 10px */
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            /* 상단 약한 명암 처리 */
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            /* 좌우 정렬 */
+            align-items: center;
+            /* 내용 수직 중앙 정렬 */
+            font-size: 20px;
+            /* 상단 폰트 크기 */
+            font-weight: bold;
+            padding-bottom: 10px;
+            border-bottom: 1px solid lightgray;
+            /* 상단 구분선 */
+            height: 40px;
+            /* 상단의 높이 고정 */
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            /* 확인 버튼 우측 정렬 */
+            border-top: none;
+            /* 보이지 않게 투명 처리 */
+        }
+
+        .modal-body {
+            padding: 6px;
+            font-size: 16px;
+            /* 텍스트 폰트 크기 */
+            line-height: 1.5;
+            /* 줄 간격 설정 */
+        }
+
+        button.confirm-button {
+            width: 50px;
+            /* 버튼의 너비 */
+            height: 30px;
+            /* 버튼의 높이 */
+            padding: 3px 3px;
+            /* 내부 여백 조정 */
+            margin: 0;
+            /* 외부 여백 제거 */
+            line-height: normal;
+            /* 텍스트가 중앙에 위치하도록 */
+            border-radius: 10px;
+            /* 모서리 둥글게 */
+            background-color: rgb(161, 160, 160);
+            /* 버튼 배경색 (녹색) */
+            color: white;
+            /* 버튼 글씨색 */
+            font-size: 16px;
+            /* 폰트 크기 */
+            border: none;
+            /* 테두리 제거 */
+            cursor: pointer;
+            /* 커서 모양 변경 */
+        }
+
+        button.confirm-button:hover {
+            background-color: #45a049;
+            /* 마우스 오버 시 버튼 색상 */
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        function handleChoiceClick(element, isCorrect, modalId) {
+            const questionBox = element.closest('.question'); // 해당 문제 영역
+            const buttons = questionBox.querySelectorAll('.choice-button');
+
+            // 기존 선택 해제 및 클래스 제거
+            buttons.forEach(btn => {
+                btn.classList.remove('selected', 'correct', 'incorrect');
+            });
+
+            // 새 선택 적용
+            element.classList.add('selected');
+            if (isCorrect) {
+                element.classList.add('correct');
+            } else {
+                element.classList.add('incorrect');
+            }
+
+            // 정오답 처리
+            const answerText = document.getElementById(modalId).querySelector('#answerText');
+            answerText.textContent = isCorrect ? '정답입니다!' : '오답입니다.';
+            document.getElementById(modalId).style.display = "block";
+        }
+    </script>
+    <script>
+        function openAnswerModal(isCorrect, modalId) {
+            // 정답 여부 설정
+            const answerText = document.getElementById(modalId).querySelector('#answerText');
+            answerText.textContent = isCorrect ? '정답입니다!' : '오답입니다.';
+
+            // 모달창 열기
+            document.getElementById(modalId).style.display = "block";
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+        }
+
+    </script>
+    <style>
+        body {
+            user-select: none;
+            -webkit-user-select: none;
+            -ms-user-select: none;
+        }
+    </style>
+    <script>
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+        });
+        document.addEventListener('selectstart', function (e) {
+            e.preventDefault();
+        });
+    </script>
+
+</head>
+
+<body>
+
+    <!-- 전체 컨테이너 -->
+    <div class="container">
+        <!-- 헤드 영역 -->
+        <div class="header">
+            <div class="left-header">
+                <h1 style="font-size: 24px; font-weight: 550; line-height: normal;">국가유산수리법령</h1>
+                <!-- 수동 입력 -->
+            </div>
+            <div class="right-header">
+                <h3 style="font-size: 20px; line-height: normal;">예비 모의고사 (2025. 10)</h3> <!-- 수동 입력 -->
+            </div>
+        </div>
+        <!-- 문제 영역 -->
+        <div class="problem-area">
+            <!-- 좌측 문제 칸 -->
+            <div class="left-column">
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>51. 국가유산수리 등에 관한 법령상 부대 국가유산수리의 범위 등에 관한 설명으로 옳지 않은 것은? </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal51')">①</span>
+                            두 종류 이상의 전문 분야에 관한 국가유산수리가 복합된 경우 전체 국가유산수리 예정금액이 1억원 미만이고, 주된 분야의 수리 예정금액이 전체 예정금액의 2분의 1
+                            이상인 경우 그 나머지 부분의 국가유산수리를 부대 국가유산수리라고 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal51')">②</span>
+                            주된 분야의 국가유산수리를 시행하기 위하여 또는 시행함으로 인하여 필요한 종된 국가유산수리를 말한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal51')">③</span>
+                            종된 국가유산수리 예정금액이 5천만원 미만인 국가유산수리를 말한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal51')">④</span>
+                            부대 국가유산수리는 주된 분야의 국가유산수리업자가 종된 분야의 국가유산수리기능자를 참여시켜 수리할 수 있다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal51" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal51')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 시행령 제14조 제3호 <br> (부대 국가유산수리의 범위 등) 3. 종된 국가유산수리 예정금액이
+                                2천만원 미만인 국가유산수리
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>52. 국가유산수리 등에 관한 법령상 국가유산수리업의 양도에 관한 설명으로 옳지 않은 것은?
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal52')">①</span>
+                            국가유산수리업자는 국가유산수리업을 양도하려는 경우 국가유산청장에게 신고하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal52')">②</span>
+                            국가유산수리업을 양도하려는 자는 그 사실을 30일 이상 공고하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal52')">③</span>
+                            국가유산수리업을 양수한 자는 양도한 자의 국가유산수리업자로서의 지위를 승계한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal52')">④</span>
+                            법인인 국가유산수리업자가 합병하는 경우 합병으로 설립되거나 존속하는 법인은 합병으로 소멸되는 법인의 국가유산수리업자로서의 지위를 승계한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal52" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal52')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 제17조 제1항 <br> (국가유산수리업의 양도 등) ① 국가유산수리업자는 다음 각 호의 어느
+                                하나에 해당하는 경우에는 문화체육관광부령으로 정하는 바에 따라 시ㆍ도지사에게 신고하여야 한다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>53. 국가유산수리 등에 관한 법령상 국가유산수리업의 양도 등에 관한 설명으로 옳지 않은 것은? </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal53')">①</span>
+                            시ㆍ도지사는 양도 신고를 받은 날부터 10일 이내에 신고수리 여부를 신고인에게 통지하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal53')">②</span>
+                            시ㆍ도지사는 국가유산수리업의 양도, 합병 신고를 받으면 문화체육관광부령으로 정하는 바에 따라 그 사실을 30일 이상 공고하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal53')">③</span>
+                            상속인이 국가유산수리업자의 결격사유에 해당하는 경우에는 영업정지 처분기간 중에 있더라도 상속개시일부터 3개월 이내에 그 국가유산수리업을 다른 사람에게 양도하여야
+                            한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal53')">④</span>
+                            국가유산수리가 끝났으나 그에 관한 하자담보 책임기간 중에 있는 경우에는 그 국가유산수리의 하자보수에 관한 권리ㆍ의무를 모두 양도하여야 한다.
+
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal53" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal53')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 시행규칙 제17조 제5항 <br> ⑤ 제1항제1호에 따라 국가유산수리업을 양도하려는 자는
+                                문화체육관광부령으로 정하는 바에 따라 그 사실을 30일 이상 공고하여야 한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>54. 국가유산수리 등에 관한 법령상 국가유산수리업의 양도 및 상속에 관한 설명으로 옳지 않은 것은? </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal54')">①</span>
+                            국가유산수리업을 양도하려는 자는 시행 중인 국가유산수리의 도급에 관한 권리ㆍ의무를 모두 양도하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal54')">②</span> 시행 중인 국가유산수리의 경우는 발주자의
+                            동의를 받거나 해당 국가유산수리의 도급을 해지한 후가 아니면 국가유산수리업을 양도할 수 없다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal54')">③</span> 국가유산수리업이 영업정지 처분기간 중에
+                            있는 경우는 양도할 수 없다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal54')">④</span>
+                            상속인은 상속개시일부터 3개월 이내에 그 국가유산수리업을 다른 사람에게 양도하여야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal54" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal54')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 제20조 제3항 <br> ③ 상속인이 제15조에 따른 국가유산수리업자의 결격사유에 해당하는
+                                경우에는 상속개시일부터 3개월 이내에 그 국가유산수리업을 다른 사람에게 양도하여야 한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>55. 국가유산수리 등에 관한 법령상 국가유산수리업의 양도 및 상속에 관한 설명으로 옳지 않은 것은?
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal55')">①</span>
+                            국가유산수리업자는 국가유산수리업을 양도하려는 경우 양도인과 양수인이 공동으로 국가유산수리업등 양도신고서를 작성하여 시ㆍ도지사에게 제출하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal55')">②</span>
+                            국가유산수리업을 양도하려는 자는 양도인의 주된 영업소의 소재지를 관할하는 시ㆍ도의 구역에서 발행되는 일간신문에 1회 이상 게재하거나 국가유산수리협회의 인터넷
+                            홈페이지에 그 사실을 30일 이상 공고하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal55')">③</span>
+                            국가유산수리업등의 상속 사실을 신고하려는 경우에는 국가유산수리업등 상속신고서를 상속개시일부터 3개월 이내에 시ㆍ도지사에게 제출하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal55')">④</span>
+                            국가유산청장은 국가유산수리업등의 양도ㆍ합병 신고와 상속 신고에 관한 업무를 국가유산수리종합정보시스템을 통해 처리할 수 있다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal55" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal55')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 시행규칙 제13조 제1항 <br> 제13조(국가유산수리업등의 상속신고 등) ① 법 제20조제2항에
+                                따라 국가유산수리업등의 상속 사실을 신고하려는 경우에는 별지 제18호서식의 국가유산수리업등 상속신고서(전자문서로 된 신고서를 포함한다)를 상속개시일부터 60일
+                                이내에 시ㆍ도지사에게 제출하여야 한다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>56. 국가유산수리 등에 관한법령상 국가유산수리업의 양도 및 상속에 관한 설명으로 옳지 않은 것은? </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal56')">①</span>
+                            국가유산수리업등의 상속 사실을 신고하려는 경우에는 국가유산수리업등 상속신고서를 상속개시일부터 60일 이내에 시ㆍ도지사에게 제출하여야 한다
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal56')">②</span>
+                            상속신고서에는 국가유산수리업등 양도계약서가 첨부되어야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal56')">③</span> 상속인이 국가유산수리업자의 결격사유에
+                            해당하는 경우에는 해당 수리업등이 영업정지 처분기간 중에 있더라도 다른 사람에게 양도하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal56')">④</span>
+                            국가유산수리업자가 사망한 경우에는 그 상속인은 이 법에 따른 국가유산수리업자의 모든 권리ㆍ의무를 승계한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal56" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal56')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 제20조 제3항 <br> ③ 상속인이 제15조에 따른 국가유산수리업자의 결격사유에 해당하는
+                                경우에는 상속개시일부터 3개월 이내에 그 국가유산수리업을 다른 사람에게 양도하여야 한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>57. 국가유산수리 등에 관한 법령상 등록취소 처분 등을 받은 후의 국가유산수리에 관한 설명으로 옳지 않은 것은?
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal57')">①</span>
+                            등록취소 처분을 받은 국가유산수리업자는 그 처분의 내용을 지체 없이 해당 국가유산수리의 발주자에게 알려야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal57')">②</span>
+                            등록취소 처분을 받은 국가유산수리업자는 그 처분을 받기 전에 도급을 체결하였거나 관계 법령에 따라 허가ㆍ인가 등을 받아 착수한 국가유산수리에 대하여는 이를 계속하여
+                            시행할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal57')">③</span>
+                            등록취소 전에 체결한 도급에 따라 국가유산수리를 계속하는 경우에는 그 국가유산수리를 완성할 때까지는 국가유산수리업자로 본다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal57')">④</span>
+                            발주자는 특별한 사유가 있는 경우 외에는 해당 국가유산수리업자로부터 통지를 받은 날부터 15일 이내 또는 그 사실을 안 날부터 30일 이내에만 도급을 해지할 수
+                            있다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal57" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal57')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 제22조 제4항 <br> ④ 국가유산수리의 발주자는 특별한 사유가 있는 경우 외에는 해당
+                                국가유산수리업자로부터 제2항에 따른 통지를 받은 날이나 그 사실을 안 날부터 30일 이내에만 도급을 해지할 수 있다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>58. 국가유산수리 등에 관한 법령상 국가유산수리등의 도급 원칙에 관한 설명으로 옳지 않은 것은?
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal58')">①</span>
+                            국가유산수리등에 관한 도급(하도급을 포함한다.)의 당사자는 각각 대등한 입장에서 합의에 따라 공정하게 계약을 체결하고, 신의에 따라 성실하게 계약 내용을 이행하여야
+                            한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal58')">②</span>
+                            도급의 당사자는 계약을 체결할 때에 도급 금액, 수리기간 등의 사항을 계약서에 분명하게 밝혀야 하며, 서명날인한 계약서를 각각 보관하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal58')">③</span>
+                            계약서에 분명히 밝혀야 하는 사항으로 하자담보책임 기간 및 하자담보 방법이 포함된다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal58')">④</span>
+                            수급인은 국가유산수리등에 관한 내용이 적힌 국가유산수리등 도급 대장을 주된 영업소에 보관하고, 매년 1회 이상 국가유산청장의 검인을 받아야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal58" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal58')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 제24조 제3항 <br> ③ 수급인은 문화체육관광부령으로 정하는 바에 따라 국가유산수리등에 관한
+                                내용이 적힌 국가유산수리 도급 대장, 실측설계 도급 대장 또는 감리 도급 대장을 주된 영업소에 보관하여야 한다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>59. 국가유산수리 등에 관한 법령상 국가유산수리등에 관한 도급의 당사자가 계약을 체결할 때에 계약서에 분명하게 밝혀야 하는 사항에 해당하지 않은 것은?
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal59')">①</span>
+                            국가유산수리등의 착수 시기와 완성 시기
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal59')">②</span>
+                            수급자의 기술능력, 자본금 및 시설 등에 관한 사항
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal59')">③</span>
+                            해당 국가유산수리에서 발생된 폐기물의 처리방법과 재활용에 관한 사항
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal59')">④</span>
+                            「산업안전보건법」 산업안전보건관리비의 지급에 관한 사항
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal59" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal59')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 시행령 제15조 제1항 <br> (도급계약의 내용) ① 법 제24조제2항에서 “대통령령으로 정하는
+                                사항”이란 다음 각 호의 사항을 말한다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>60. 국가유산수리 등에 관한 법령상 국가유산수리등의 도급 및 하도급에 관한 설명으로 옳지 않은 것은?
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal60')">①</span>
+                            국가유산수리를 도급받은 국가유산수리업자는 그 국가유산수리를 직접 수행하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal60')">②</span>
+                            종합국가유산수리업자는 도급받은 국가유산수리의 일부를 국가유산수리의 내용에 맞는 전문국가유산수리업자에게 하도급할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal60')">③</span>
+                            전문분야를 하도급하는 경우에는 도급받은 국가유산수리 금액의 100분의 50을 초과하여 하도급할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal60')">④</span>
+                            감리를 도급받은 수급인은 그 감리를 제3자에게 하도급할 수 없다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal60" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal60')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 제25조 제2항 <br> ② 제1항 단서에 따라 하도급을 하는 경우에는 도급받은 국가유산수리
+                                금액의 100분의 50을 초과하여 전문국가유산수리업자에게 하도급할 수 없으며, 하도급을 한 종합국가유산수리업자는 대통령령으로 정하는 바에 따라 발주자에게 그
+                                사실을 알려야 한다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- ✅ 3유형: 빈칸 또는 괄호 채워넣기형 문제 템플릿 -->
+                <div class="question">
+                    <p>61. 국가유산수리 등에 관한 법령상 종합국가유산수리업자는 대통령령으로 정하는 바에 따라 하도급계약을 체결한 날부터 30일 이내에 발주자에게 그 사실을 알려야 한다. 하도급통보서에 첨부하여야 하는 서류를 모두 고른 것은? </p>
+                    <!-- 보기 박스 -->
+                    <div class="example-box"
+                        style="margin-top: 10px; margin-bottom: 30px; padding: 10px; padding-left: 30px; background-color: #f4f4f4; border-radius: 5px; text-align: justify;">
+
+                        <p>ㄱ. 하도급계약서(변경계약서를 포함한다) 사본 </p>
+                        <p>ㄴ. 하수급인의 등록증 및 등록수첩 사본 </p>
+                        <p>ㄷ. 하도급한 국가유산수리의 규모. 단가 및 금액 등이 명시된 내역서 </p>
+                        <p>ㄹ. 예정공정표 </p>                        
+                    </div>
+                    <div class="choices choices-grid" style="margin-top: 50px;">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal61')">①</span>
+                            ㄱ. ㄴ. ㄷ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, false, 'answerModal61')">②</span>
+                            ㄱ, ㄴ, ㄹ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal61')">③</span>
+                            ㄱ, ㄷ, ㄹ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal61')">④</span>
+                            ㄱ, ㄴ, ㄷ, ㄹ
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal61" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal61')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 시행규칙 제15조 제2항 <br> ② 제1항에 따라 하도급 사실을 통보하려면 다음 각 호의 서류를 첨부하여야 한다. <br>
+                            1. 하도급계약서(변경계약서를 포함한다) 사본 <br>
+                            2. 하도급한 국가유산수리의 규모ㆍ단가 및 금액 등이 명시된 내역서 <br>
+                            3. 예정공정표
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>62. 국가유산수리 등에 관한 법령상 하도급계약의 적정성 심사 등에 관한 설명으로 옳지 않은 것은? 
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, false, 'answerModal62')">①</span>
+                            발주자는 국가유산수리의 규모와 전문성 등을 고려할 때 하수급인의 국가유산수리 능력이 현저히 부족하다고 인정되는 경우 그 적정성을 심사할 수 있다.  
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal62')">②</span>
+                            발주자는 하도급계약 금액이 하도급부분에 대한 발주자의 예정가격의 100분의 82에 미달하는 경우 그 적정성을 심사할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal62')">③</span>
+                            발주자는 심사 결과 하수급인의 국가유산수리 능력 또는 하도급계약 내용이 적정하지 아니하다고 인정되는 경우에는 그 사유를 분명하게 밝혀 수급인에게 하수급인 또는 하도급계약 내용의 변경을 요구할 수 있다. 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal62')">④</span>
+                            발주자는 수급인이 정당한 이유 없이 변경 요구에 따르지 아니하여 국가유산수리 결과에 중대한 영향을 미칠 우려가 있는 경우에는 해당 국가유산수리의 도급계약을 해지할 수 있다. 
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal62" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal62')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 시행령 제16조의2 제1항 제1호 <br> (하도급계약의 적정성 심사 등) ① 법 제25조의2제1항제2호에서 “하도급계약 금액이 대통령령으로 정하는 비율에 따른 금액에 미달하는 경우”란 다음 각 호의 어느 하나에 해당하는 경우를 말한다. <br>
+                            2. 하도급계약 금액이 하도급부분에 대한 발주자의 예정가격의 100분의 70에 미달하는 경우
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>63. 국가유산수리 등에 관한 법령상 하도급에 관한 설명으로 옳지 않은 것은?
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, false, 'answerModal63')">①</span>
+                            보수단청업자는 국가유산수리 중 일부를 도급할 수 있다. 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal63')">②</span>
+                            수급인은 자신의 우월적 지위를 이용하여 정당한 사유 없이 하수급인에게 국가유산수리와 관련된 불공정한 행위를 강요하여서는 아니 된다. 이를 위반하면 250만원 이하의 과태료가 부과된다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModa63')">③</span>
+                            수급인은 하도급을 한 후 설계 변경 또는 물가 변동 등의 사정으로 도급 금액이 조정되는 경우에는 조정된 국가유산수리 금액과 비율에 따라 하수급인에게 하도급 금액을 늘리거나 줄여서 지급할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal63')">④</span>
+                            수급인은 발주자가 그 사유를 분명하게 밝혀 하수급인에 대한 변경 요구를 하는 경우 이에 따라야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal63" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal63')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 제25조의2 제3항 <br> ③ 발주자는 수급인이 정당한 이유 없이 제2항의 요구에 따르지 아니하여 국가유산수리 결과에 중대한 영향을 미칠 우려가 있는 경우에는 해당 국가유산수리의 도급계약을 해지할 수 있다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>64. 국가유산수리 등에 관한 법령상 하도급에 관한 설명으로 옳지 않은 것은? 
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, false, 'answerModal64')">①</span>
+                            종합국가유산수리업자는 도급받은 국가유산수리의 일부를 국가유산수리의 내용에 맞는 전문국가유산수리업자에게 하도급할 수 있다. 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal64')">②</span>
+                            하수급인은 하도급받은 국가유산수리에 관하여는 발주자에 대하여 수급인과 같은 의무를 진다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal64')">③</span>
+                            수급인은 도급받은 국가유산수리를 할 때 하수급인이 있는 경우에는 그 국가유산수리에 관한 기법 및 공정, 그 밖에 필요하다고 인정되는 사항에 관하여 미리 하수급인의 의견을 들어야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal64')">④</span>
+                            국가가 발주자인 경우 수급인이 하도급 대금의 지급을 1회 이상 지체한 경우 15일 이내에 하도급 대금을 직접 지급할 수 있다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal64" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal64')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 시행규칙 제16조 제2항 <br> ② 법 제29조제1항제3호 및 제4호에 따라 하도급 대금을 직접 지급하는 경우의 지급 방법 및 절차는 다음 각 호의 구분에 따른다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>65. 국가유산수리 등에 관한 법령상 하도급 대금의 지급 등에 관한 설명으로 옳지 않은 것은?
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, false, 'answerModal65')">①</span>
+                            수급인은 발주자로부터 선급금을 받은 경우에는 하수급인이 국가유산수리를 착수할 수 있도록 그가 받은 선급금의 내용과 비율에 따라 하수급인에게 선급금을 지급하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal65')">②</span>
+                            기성금(旣成金)을 받았을 때에는 하수급인이 국가유산수리한 부분에 상당한 금액을 지급받은 날부터 15일 이내에 하수급인에게 현금으로 지급하여야 한다.  
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal65')">③</span>
+                            국가유산수리 대금을 어음으로 받은 경우에는 그 어음만기일부터 15일 이내에 하수급인에게 현금으로 지급하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal65')">④</span>
+                            준공금을 받았을 때에는 하도급 대금의 전부를 지체없이 하수급인에게 지급하여야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal65" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal65')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 제28조 제1항 <br> ① 수급인은 발주자로부터 도급받은 국가유산수리에 대한 준공금을 받았을 때에는 하도급 대금의 전부를, 기성금(旣成金)을 받았을 때에는 하수급인이 국가유산수리한 부분에 상당한 금액을 각각 지급받은 날(수급인이 발주자로부터 국가유산수리 대금을 어음으로 받았을 때에는 그 어음만기일을 말한다)부터 15일 이내에 하수급인에게 현금으로 지급하여야 한다. 
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>66. 국가유산수리 등에 관한 법령상 발주자가 하수급인에게 직접 하도급 대금을 지급하는 경우에 해당하지 않은 것은?
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, false, 'answerModal66')">①</span>
+                            발주자와 수급인 간에 하도급 대금을 하수급인에게 직접 지급할 수 있다는 뜻과 그 지급의 방법ㆍ절차를 명백히 하여 합의한 경우 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal66')">②</span>
+                            하수급인이 수급인을 상대로 그가 국가유산수리한 부분에 대한 하도급 대금의 지급을 명하는 확정판결을 받은 경우
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal66')">③</span>
+                            발주자가 국가인 경우 수급인이 하도급 대금의 지급을 3회 이상 지체한 경우
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal66')">④</span>
+                            발주자가 지방자치단체인 경우 국가유산수리 예정가격에 대비하여 100분의 82의 비율에 미달하는 금액으로 하도급을 체결한 경우 
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal66" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal66')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 제29조 제1항 제3호 가목 <br> 가. 수급인이 하도급 대금의 지급을 1회 이상 지체한 경우
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>67. 국가유산수리 등에 관한 법령상 발주자가 공공기관인 경우 하수급인에게 직접 하도급 대금을 지급하는 방법 및 절차에 관한 설명으로 옳지 않은 것은?
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, false, 'answerModal67')">①</span>
+                            하수급인은 수급인이 하도급 대금의 지급을 1회 이상 지체한 경우에는 발주자에게 관련 서류를 첨부하여 하도급 대금의 직접 지급을 요청할 것
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal67')">②</span>
+                            발주자는 하수급인으로부터 하도급 대금의 직접 지급을 요청받았을 때에는 그 사실을 즉시 수급인에게 통보하고, 하도급 대금을 하수급인에게 지급할 것을 권고할 것 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal67')">③</span>
+                            발주자는 수급인이 지급 권고를 받은 날부터 15일 이내에 하도급 대금을 하수급인에게 지급하지 아니하는 경우에는 다음 국가유산수리의 하도급 대금부터 하수급인에게 직접 지급할 것.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal67')">④</span>
+                            발주자가 직접 지급하는 경우 하수급인이 받지 못한 하도급 대금을 포함하여 지급하고, 수급인에게는 국가유산수리 대금에서 이를 공제한 금액을 지급한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal67" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal67')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 시행규칙 제16조 제2항 제1호 다목 <br> 다. 발주자는 수급인이 나목의 권고를 받은 날부터 5일 이내에 하도급 대금을 하수급인에게 지급하지 아니하는 경우에는 다음 국가유산수리의 하도급 대금부터 하수급인에게 직접 지급할 것. 이 경우 하수급인이 받지 못한 하도급 대금을 포함하여 지급하고, 수급인에게는 국가유산수리 대금에서 이를 공제한 금액을 지급한다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>68. 국가유산수리 등에 관한 법령상 국가유산수리등의 도급 또는 하도급에 관한 설명으로 옳은 것은?
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, false, 'answerModal68')">①</span>
+                            발주자는 하수급인의 국가유산수리 능력이 현저히 부족하다고 인정되어 하수급인의 변경을 요구하려는 경우에는 그 사유가 있음을 안 날부터 15일 이내 또는 그 사유가 있은 날부터 30일 이내에 서면으로 요구하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal68')">②</span>
+                            국가유산수리에 관한 도급을 체결한 발주자는 수급인이나 하수급인에게 이 법을 위반하여 부당한 지시를 하여서는 아니 된다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal68')">③</span>
+                            하수급인은 하도급받은 국가유산수리에 관하여는 발주자에 대하여 수급인과 같은 권리, 의무가 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal68')">④</span>
+                            수급인은 하수급인으로부터 하도급 국가유산수리의 완료 또는 기성(旣成) 부분의 통지를 받은 경우에는 15일 이내에 이를 확인하기 위한 검사를 하여야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal68" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal68')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 제30조 제1항  <br> (발주자의 부당한 지시 금지 등) ① 국가유산수리에 관한 도급을 체결한 발주자는 수급인이나 하수급인에게 이 법을 위반하여 부당한 지시를 하여서는 아니 된다. 
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- ✅ 1유형: 빈칸 또는 괄호 채워넣기형 문제 템플릿 -->
+                <div class="question">
+                    <p>69. 국가유산수리 등에 관한 법령상 발주자의 하수급인 변경 요구에 관한 내용이다. 빈칸에  들어갈 내용으로 옳은 것은?  </p>
+                    <!-- 보기 박스 -->
+                    <div class="example-box"
+                        style="margin-top: 10px; margin-bottom: 30px; padding: 10px; padding-left: 30px; background-color: #f4f4f4; border-radius: 5px; text-align: justify;">
+
+                        <p>o. 발주자는 하수급인이 국가유산수리를 하면서 관계 법령을 위반하여 국가유산수리를 하거나 설계도서대로 국가유산수리를 하지 아니한다고 인정될 때에는 그 사유를 분명하게 밝혀 수급인에게 하수급인을 변경하도록 요구할 수 있다.</p> 
+                        <p>o. 하수급인의 변경을 요구하려는 경우에는 그 사유가 있음을 안 날부터  
+                            <span>( ㄱ )</span>일 이내 또는 그 사유가 있은 날부터 <span>( ㄴ )</span>일 이내에 서면으로 요구하여야 한다.</p>
+                    </div>
+                    <div class="choices" style="margin-top: 50px;">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal69')">①</span>
+                            ㄱ: 15, ㄴ: 15
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal69')">②</span>
+                            ㄱ: 15, ㄴ: 30
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal69')">③</span>
+                            ㄱ: 30, ㄴ: 15
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal69')">④</span>
+                            ㄱ: 30, ㄴ: 30
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal69" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal69')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 시행령 제17조  <br> 발주자는 법 제32조제1항에 따라 하수급인의 변경을 요구하려는 경우에는 그 사유가 있음을 안 날부터 15일 이내 또는 그 사유가 있은 날부터 30일 이내에 서면으로 요구하여야 한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>70. 국가유산수리 등에 관한 법령상 국가유산수리기술자의 배치에 관한 설명으로 옳지 않은 것은?
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal70')">①</span>
+                            국가유산수리업자는 국가유산수리 현장에 해당 국가유산수리기술자 1명 이상을 배치하고, 이를 발주자에게 통보하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal70')">②</span>
+                            발주자의 승낙을 받은 경우에는 해당 국가유산수리업무의 수행에 지장이 없는 범위에서 1명의 국가유산수리기술자를 둘 이상의 국가유산수리 현장에 배치할 수 있다. 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal70')">③</span>
+                            배치된 국가유산수리기술자는 발주자의 승낙을 받지 아니하고는 정당한 사유 없이 그 국가유산수리 현장을 이탈하여서는 아니 된다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal70')">④</span>
+                            목공사업자가 보수단청업자로부터 국가유산수리의 일부를 하도급받은 경우에는 해당 국가유산수리기술자를 배치하지 아니할 수 있다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal70" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal70')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 제33조 제1항 본문 <br>  ① 국가유산수리업자(제41조의2에 따른 전통건축수리기술진흥재단을 포함한다.)는 국가유산수리에 관한 기술적인 업무를 수행하도록 하기 위하여 대통령령으로 정하는 바에 따라 국가유산수리 현장(동산문화유산의 경우에는 실제로 보존처리가 이루어지는 장소를 말한다. 이하 같다)에 해당 국가유산수리기술자 1명 이상을 배치하고, 이를 발주자에게 서면으로 알려야 한다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>71. 국가유산수리 등에 관한 법령상 국가유산수리기술자의 배치에 관한 설명으로 옳지 않은 것은?
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, false, 'answerModal71')">①</span>
+                            수리 예정금액이 10억원 이상인 국가지정문화유산에 해당하는 국가유산수리는 자격을 취득한 후 해당 분야에 7년 이상 종사한 국가유산수리기술자를 배치하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal71')">②</span>
+                            두 종류 이상의 전문 분야가 복합된 국가유산수리의 경우에는 국가유산수리 금액의 비중이 큰 기술 분야의 국가유산수리기술자를 배치해야 한다. 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal71')">③</span>
+                            국가유산수리업자는 국가유산수리의 품질 및 안전에 지장을 주지 아니하는 범위에서 1명의 국가유산수리기술자를 3개 이하의 국가유산수리 현장에 배치할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal71')">④</span>
+                            국가유산수리업자는 국가유산수리기술자를 배치할 때에는 배치일부터 14일 이내에 해당 국가유산수리기술자로 하여금 발주자의 확인을 받도록 하여야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal71" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal71')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 시행령 제18조 제3항 본문 <br> ③ 법 제33조제1항 단서에 따라 국가유산수리업자는 국가유산수리의 품질 및 안전에 지장을 주지 아니하는 범위에서 발주자의 승낙을 받아 1명의 국가유산수리기술자를 3개 이하의 국가유산수리 현장(국가유산수리가 일시적으로 중지된 현장 및 별표 2 제6호에 따른 식물보호기술자의 업무 중 병충해 방제를 하는 현장은 그 개수 계산에서 제외한다)에 배치할 수 있다. 
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>72. 국가유산수리 등에 관한 법령상 국가유산수리기술자를 배치하지 않을 수 있는 국가유산수리업에 해당하지 않은 것은?
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal72')">①</span>
+                            단청공사업
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal72')">②</span>
+                            목공사업   
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal72')">③</span>
+                            석공사업
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal72')">④</span>
+                            번와공사업
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal72" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal72')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 시행령 제18조 제7항 <br> ⑦ 법 제33조제4항에서 “대통령령으로 정하는 국가유산수리업”이란 별표 8에 따른 전문국가유산수리업 중 다음 각 호의 것을 말한다. 
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>73. 국가유산수리 등에 관한 법령상 국가유산수리기술자의 현장 배치기준에 관한 설명으로 옳지 않은 것은? (지정문화유산을 둘러싸고 있는 보호구역 안의 시설물 또는 조경의 경우 사적은 제외한다) 
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, false, 'answerModal73')">①</span>
+                            수리 예정금액이 10억원 이상인 지정문화유산에 해당하는 국가유산수리<br>
+                            - 국가유산수리기술자의 자격을 취득한 후 해당 분야에 7년 이상 종사한 사람
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal73')">②</span>
+                            수리 예정금액이 5억원 이상 10억원 미만인 지정문화유산에 해당하는 국가유산수리<br>
+                            - 국가유산수리기술자의 자격을 취득한 후 해당 분야에 5년 이상 종사한 사람
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal73')">③</span>
+                            수리 예정금액이 30억원 이상인 지정문화유산을 둘러싸고 있는 보호구역안의 시설물 또는 조경에 해당하는 국가유산수리
+                            - 국가유산수리기술자의 자격을 취득한 후 해당 분야에 5년 이상 종사한 사람
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal73')">④</span>
+                            수리 예정금액이 20억원 이상 30억원 미만인 지정문화유산을 둘러싸고 있는 보호구역안의 시설물 또는 조경에 해당하는 국가유산수리
+                            - 국가유산수리기술자의 자격을 취득한 후 해당 분야에 3년 이상 종사한 사람
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal73" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal73')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 시행령 제18조 제1항 제4호 <br> 4. 제1호부터 제3호까지에서 규정한 경우 외의 국가유산수리: 국가유산수리기술자의 자격을 취득한 사람
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>74. 국가유산수리 등에 관한 법령상 국가유산청장이 발주자의 설계승인 신청을 받은 경우에 종합적으로 심사하여야 하는 사항에 해당하지 않은 것은?
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, false, 'answerModal74')">①</span>
+                            국가유산의 원형을 보존하기 위한 적합한 방법과 기술을 사용하였을 것
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal74')">②</span>
+                            전통적 기술과 원래의 재료를 사용하였을 것 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal74')">③</span>
+                            전통적 기술이나 원래의 재료를 사용하지 아니하는 경우 구체적 구조보강 방법을 설계에 반영하였을 것 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal74')">④</span>
+                            해당 국가유산의 지역적 특성을 고려하였을 것
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal74" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal74')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 제33조의2 제3항 <br> ③ 국가유산청장은 제2항에 따라 발주자의 설계승인 신청을 받은 경우에는 다음 각 호의 사항을 종합적으로 심사하여야 한다. 
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>75. 국가유산수리 등에 관한 법령상 원래의 부재를 교체하여 새로운 부재로 설치하려는 경우 교체부재의 표시에 관한 설명으로 옳지 않은 것은?
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, false, 'answerModal75')">①</span>
+                            새로운 부재에는 교체연도 및 발주자명을 표시하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal75')">②</span>
+                            교체부재의 표시는 새로운 부재의 표면 가운데 겉으로 분명히 드러나는 부위에 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal75')">③</span>
+                            교체부재의 표시는 새로운 부재의 성능이 저하되지 않도록 하고, 표시의 효과가 영구적으로 나타나는 재료를 사용해야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal75')">④</span>
+                            교체부재가 인증을 받은 전통재료로서 제조일자가 그 표면에 명기된 부재에는 표시를 하지 않을 수 있다.  
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal75" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal75')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 국가유산수리 등에 관한 법률 시행규칙 제17조의7 제2항 <br>  ② 제1항에 따른 표시는 새로운 부재의 표면 가운데 겉으로 드러나지 않는 부위에 한다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 좌우 이동 버튼 -->
+        <div style="display: flex; justify-content: space-between; margin-top: 40px;">
+            <button onclick="goToPrev()" style="
+                width: 80px;
+                height: 35px;
+                font-size: 15px;
+                padding: 6px 10px;
+                background-color: #e8e7e7;
+                border: 1px solid #e8e7e7; /* 배경색과 동일하게 */
+                border-radius: 6px;">
+                ← 이전
+            </button>
+            <button onclick="goToNext()" style="
+                width: 80px;
+                height: 35px;
+                font-size: 15px;
+                padding: 6px 10px;
+                background-color: #e8e7e7;
+                border: 1px solid #e8e7e7;
+                border-radius: 6px;">
+                다음 →
+            </button>
+        </div>
+        <!-- ✅ 저작권 문구 -->
+        <div style="text-align: center; margin-top: 30px;">
+            <p style="font-size: 13px; color: #999;">
+                ※ 이 모의고사 문제는 저작권 보호를 받으며, 무단 복제·배포·인용을 금합니다.
+            </p>
+        </div>
+    </div>
+    <script>
+        function goToPrev() {
+            // 이전 페이지 링크로 이동
+            window.location.href = "Gonghap2.html";  // ← 원하는 URL로 교체
+        }
+
+        function goToNext() {
+            // 다음 페이지 링크로 이동
+            window.location.href = "Gonghap4.html";  // ← 원하는 URL로 교체
+        }
+    </script>
+
+</body>
+
+</html>
